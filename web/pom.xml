@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Web quản trị (Servlet/JSP - MVC) + REST API (JWT) + cổng độc giả React (thư mục portal/, build vào /portal).
+  Chạy trên Apache Tomcat 10.1 / 11 (Jakarta EE). Build: mvn -pl web -am clean package  -> web/target/library.war
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent><groupId>vn.library</groupId><artifactId>library-system</artifactId><version>1.0.0</version></parent>
+    <artifactId>library-web</artifactId>
+    <packaging>war</packaging>
+    <properties><failOnMissingWebXml>false</failOnMissingWebXml></properties>
+    <dependencies>
+        <dependency><groupId>vn.library</groupId><artifactId>library-core</artifactId><version>${project.version}</version></dependency>
+        <dependency><groupId>jakarta.servlet</groupId><artifactId>jakarta.servlet-api</artifactId><version>6.1.0</version><scope>provided</scope></dependency>
+        <dependency><groupId>jakarta.servlet.jsp</groupId><artifactId>jakarta.servlet.jsp-api</artifactId><version>4.0.0</version><scope>provided</scope></dependency>
+        <!-- JSTL 3.0: Tomcat không kèm sẵn nên đóng gói vào WAR -->
+        <dependency><groupId>jakarta.servlet.jsp.jstl</groupId><artifactId>jakarta.servlet.jsp.jstl-api</artifactId><version>3.0.2</version></dependency>
+        <dependency><groupId>org.glassfish.web</groupId><artifactId>jakarta.servlet.jsp.jstl</artifactId><version>3.0.1</version></dependency>
+        <dependency><groupId>com.google.code.gson</groupId><artifactId>gson</artifactId><version>2.10.1</version></dependency>
+    </dependencies>
+    <build>
+        <finalName>library</finalName>
+        <plugins>
+            <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-war-plugin</artifactId><version>3.4.0</version></plugin>
+        </plugins>
+    </build>
+</project>

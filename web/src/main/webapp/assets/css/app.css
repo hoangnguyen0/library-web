@@ -1,0 +1,81 @@
+/*
+ * Giao diện chung cho Web quản trị: sidebar, thẻ, bảng, chế độ tối, định dạng khi in.
+ */
+:root { --sb-w: 255px; --accent: #6366f1; --accent2: #8b5cf6; --sb-bg: #0f172a; --radius: 14px; }
+body { background: #f3f5fb; font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+[data-bs-theme="dark"] body { background: #0b1120; }
+
+/* ---------- Bố cục: sidebar + nội dung ---------- */
+.app { display: flex; min-height: 100vh; }
+.sidebar { width: var(--sb-w); background: var(--sb-bg); color: #cbd5e1; position: fixed; inset: 0 auto 0 0;
+           display: flex; flex-direction: column; padding: 1rem .8rem; z-index: 1040; transition: transform .2s; overflow-y: auto; }
+.sidebar .brand { display: flex; align-items: center; gap: .6rem; font-weight: 700; font-size: 1.15rem; color: #fff;
+                  padding: .3rem .6rem 1rem; text-decoration: none; }
+.sidebar .brand i { font-size: 1.6rem; background: linear-gradient(135deg, var(--accent), var(--accent2));
+                    -webkit-background-clip: text; background-clip: text; color: transparent; }
+.nav-section { font-size: .68rem; text-transform: uppercase; letter-spacing: .09em; color: #64748b; margin: 1rem .8rem .35rem; }
+.sidebar .nav-link { color: #cbd5e1; display: flex; align-items: center; gap: .7rem; border-radius: 10px;
+                     padding: .55rem .8rem; margin-bottom: 2px; font-size: .94rem; }
+.sidebar .nav-link i { font-size: 1.05rem; width: 1.2rem; text-align: center; }
+.sidebar .nav-link:hover { background: rgba(255,255,255,.07); color: #fff; }
+.sidebar .nav-link.active { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff;
+                            box-shadow: 0 4px 14px rgba(99,102,241,.4); }
+.sidebar .user-card { margin-top: auto; background: rgba(255,255,255,.06); border-radius: 12px; padding: .7rem; display: flex; gap: .7rem; align-items: center; }
+.avatar { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2));
+          color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; flex: none; }
+.content { margin-left: var(--sb-w); flex: 1; min-width: 0; }
+.topbar { position: sticky; top: 0; z-index: 1030; display: flex; align-items: center; gap: .8rem; padding: .7rem 1.5rem;
+          background: rgba(255,255,255,.85); backdrop-filter: blur(8px); border-bottom: 1px solid var(--bs-border-color); }
+[data-bs-theme="dark"] .topbar { background: rgba(15,23,42,.85); }
+.page { padding: 1.4rem 1.5rem 2.5rem; }
+.page-title { font-size: 1.25rem; font-weight: 700; margin: 0; }
+@media (max-width: 991px) {
+  .sidebar { transform: translateX(-100%); } .sidebar.show { transform: none; box-shadow: 0 0 40px rgba(0,0,0,.5); }
+  .content { margin-left: 0; } .page { padding: 1rem; }
+}
+
+/* ---------- Thẻ, bảng, form ---------- */
+.card { border: 0; border-radius: var(--radius); box-shadow: 0 1px 3px rgba(16,24,40,.08), 0 1px 2px rgba(16,24,40,.04); }
+.card-header { background: transparent; border-bottom: 1px solid var(--bs-border-color); font-weight: 600; padding: .85rem 1.1rem; }
+.btn { border-radius: 9px; }
+.btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); border: 0; }
+.btn-primary:hover { filter: brightness(1.08); }
+.form-control, .form-select { border-radius: 9px; }
+.form-control:focus, .form-select:focus { border-color: var(--accent); box-shadow: 0 0 0 .2rem rgba(99,102,241,.2); }
+.table { --bs-table-bg: transparent; }
+.table-responsive { border-radius: var(--radius); background: var(--bs-body-bg); box-shadow: 0 1px 3px rgba(16,24,40,.08); }
+.table thead.table-dark > tr > th { background: var(--bs-tertiary-bg) !important; color: var(--bs-secondary-color) !important;
+    font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; border-bottom: 1px solid var(--bs-border-color); white-space: nowrap; }
+.table > :not(caption) > * > * { padding: .7rem .8rem; }
+.table-bordered > :not(caption) > * { border-width: 0 0 1px 0; }
+th.sortable { cursor: pointer; user-select: none; }
+th.sortable:hover { color: var(--accent) !important; }
+.badge { font-weight: 600; padding: .4em .7em; border-radius: 20px; }
+.poster { height: 56px; width: 40px; object-fit: cover; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+.poster-preview { max-height: 200px; border-radius: 10px; }
+
+/* ---------- Thẻ KPI (trang chủ / thống kê) ---------- */
+.kpi { display: flex; align-items: center; gap: 1rem; padding: 1.1rem; }
+.kpi .ico { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: #fff; flex: none; }
+.kpi .num { font-size: 1.5rem; font-weight: 700; line-height: 1.1; }
+.kpi .lbl { color: var(--bs-secondary-color); font-size: .85rem; }
+.g1 { background: linear-gradient(135deg,#6366f1,#8b5cf6); } .g2 { background: linear-gradient(135deg,#06b6d4,#3b82f6); }
+.g3 { background: linear-gradient(135deg,#f59e0b,#ef4444); } .g4 { background: linear-gradient(135deg,#10b981,#059669); }
+.g5 { background: linear-gradient(135deg,#ec4899,#f43f5e); } .g6 { background: linear-gradient(135deg,#64748b,#334155); }
+
+/* ---------- Ghế ---------- */
+.seat { display: inline-block; width: 36px; height: 32px; line-height: 32px; text-align: center; border-radius: 8px 8px 4px 4px; font-size: 12px; font-weight: 600; color: #14532d; }
+.seat.thuong { background: #a5d6a7; } .seat.vip { background: #ffe082; color: #7c2d12; border: 2px solid #ff8f00; line-height: 28px; } .seat.off { opacity: .3; }
+.screen { height: 14px; border-radius: 50% 50% 0 0 / 100% 100% 0 0; background: linear-gradient(#94a3b8, transparent); margin: 0 auto 1.2rem; width: 70%; }
+
+/* ---------- Phiếu vé ---------- */
+.ticket { border-radius: var(--radius); overflow: hidden; }
+.ticket .ticket-head { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; padding: 1rem 1.25rem; }
+.ticket .tear { border-top: 2px dashed var(--bs-border-color); margin: 0 1rem; }
+
+/* ---------- Khi in: ẩn sidebar/topbar/nút ---------- */
+@media print {
+  .sidebar, .topbar, .no-print, .alert { display: none !important; }
+  .content { margin: 0 !important; } .page { padding: 0; } body { background: #fff !important; }
+  .card { box-shadow: none; border: 1px solid #ccc; }
+}

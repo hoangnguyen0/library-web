@@ -1,0 +1,40 @@
+# Chạy toàn bộ hệ thống: SQL Server + Web quản trị + REST API + Cổng độc giả React
+#   cp .env.example .env && docker compose up --build
+# Web quản trị : http://localhost:8080/library/      (admin / admin123)
+# Cổng độc giả : http://localhost:8080/library/portal/   (DG0001 / 123456)
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${DB_PASSWORD:-LibDemo@2026}
+    ports: ["1433:1433"]            # để Desktop trên máy bạn kết nối vào (user sa)
+    volumes: [dbdata:/var/opt/mssql]
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  db-init:                          # chạy 1 lần: tạo CSDL + dữ liệu mẫu nếu chưa có
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    depends_on: { db: { condition: service_healthy } }
+    environment: { DB_PASSWORD: "${DB_PASSWORD:-LibDemo@2026}" }
+    volumes: ["./database:/database:ro", "./docker/init-db.sh:/init-db.sh:ro"]
+    entrypoint: ["/bin/sh", "/init-db.sh"]
+    restart: "no"
+
+  web:
+    build: .
+    depends_on: { db-init: { condition: service_completed_successfully } }
+    environment:
+      DB_URL: jdbc:sqlserver://db:1433;databaseName=LibraryDB;encrypt=true;trustServerCertificate=true
+      DB_USER: sa
+      DB_PASSWORD: ${DB_PASSWORD:-LibDemo@2026}
+      LIB_JWT_SECRET: ${LIB_JWT_SECRET:-dev-only-secret-change-me-in-production}
+      LIB_STORAGE: /data/storage
+    volumes: ["./sample-data:/data/storage:ro"]     # thư mục tệp tài liệu số (PDF/EPUB)
+    ports: ["8080:8080"]
+
+volumes:
+  dbdata:

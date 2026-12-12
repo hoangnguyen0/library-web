@@ -1,0 +1,18 @@
+# Build
+target/
+node_modules/
+# Cổng React sau khi build được sinh vào webapp (CI/Docker tự build lại)
+web/src/main/webapp/portal/
+*.war
+*.log
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+# Môi trường
+.env
+.metadata/
+Servers/
