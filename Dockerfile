@@ -25,4 +25,5 @@ COPY --from=build /app/web/target/library.war /usr/local/tomcat/webapps/ROOT.war
 ENV LIB_STORAGE=/data/storage
 
 # Tự động đổi cổng HTTP 8080 của Tomcat sang cổng $PORT mà Render cấp phát
-CMD ["sh", "-c", "sed -i \"s/port=\\\"8080\\\"/port=\\\"${PORT:-8080}\\\"/g\" /usr/local/tomcat/conf/server.xml && catalina.sh run"]
+EXPOSE 8080
+CMD ["sh", "-c", "python3 -c \"import os; p=os.environ.get('PORT','8080'); f='/usr/local/tomcat/conf/server.xml'; s=open(f).read().replace('port=\\\"8080\\\"', f'port=\\\"{p}\\\"'); open(f,'w').write(s)\" 2>/dev/null || sed -i \"s/8080/${PORT:-8080}/g\" /usr/local/tomcat/conf/server.xml; catalina.sh run"]
