@@ -20,6 +20,9 @@ RUN mvn -B -q -pl web -am package -DskipTests
 # ---- Giai đoạn 3: chạy trên Tomcat 11 (Jakarta EE) ----
 FROM tomcat:11.0-jdk17-temurin
 RUN rm -rf /usr/local/tomcat/webapps/*
-COPY --from=build /app/web/target/library.war /usr/local/tomcat/webapps/library.war
+# Đổi thành ROOT.war để chạy trực tiếp tại domain gốc của Render
+COPY --from=build /app/web/target/library.war /usr/local/tomcat/webapps/ROOT.war
 ENV LIB_STORAGE=/data/storage
-EXPOSE 8080
+
+# Tự động đổi cổng HTTP 8080 của Tomcat sang cổng $PORT mà Render cấp phát
+CMD ["sh", "-c", "sed -i \"s/port=\\\"8080\\\"/port=\\\"${PORT:-8080}\\\"/g\" /usr/local/tomcat/conf/server.xml && catalina.sh run"]
